@@ -58,7 +58,7 @@ try:
     _WS_TO_COMMA = bytes.maketrans(b" \n\t\r", b",,,,")
 
     def parse_ints(data):
-        text = (b"[" + data.translate(_WS_TO_COMMA).strip(b",") + b"]").decode()
+        text = (b"[" + data.translate(_WS_TO_COMMA).strip(b",") + b"]").decode("ascii")
         return _scan(text, 0)[0]
 
 except ImportError:  # pragma: no cover
